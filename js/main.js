@@ -533,6 +533,11 @@
 
     certModalImg.src = src;
 
+    if (certModalImg.complete && certModalImg.naturalWidth > 0) {
+      if (certModalLoader) certModalLoader.hidden = true;
+      certModalImg.hidden = false;
+    }
+
     if (certModalClose) {
       certModalClose.focus();
     }
@@ -555,19 +560,21 @@
   }
 
   if (certModal && certTriggerButtons.length > 0) {
-    certTriggerButtons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
+    document.addEventListener('click', function (event) {
+      var btn = event.target.closest('[data-cert-src]');
+      if (btn) {
         var src = btn.getAttribute('data-cert-src') || '';
         var title = btn.getAttribute('data-cert-title') || 'Certificate';
         var alt = btn.getAttribute('data-cert-alt') || title;
         if (src) {
           openCertificateModal(src, title, alt, btn);
         }
-      });
-    });
+        return;
+      }
 
-    certModal.querySelectorAll('[data-cert-close]').forEach(function (closer) {
-      closer.addEventListener('click', closeCertificateModal);
+      if (!certModal.hidden && event.target.closest('[data-cert-close]')) {
+        closeCertificateModal();
+      }
     });
 
     document.addEventListener('keydown', function (event) {

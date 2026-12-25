@@ -938,6 +938,7 @@ button {
   bottom: 0;
   left: 0;
   width: 7px;
+  pointer-events: none;
 }
 
 .project-bar--orange { background: var(--orange); }
@@ -1211,6 +1212,7 @@ button {
   left: 0;
   right: 0;
   height: 4px;
+  pointer-events: none;
 }
 
 .award-card--pink::after { background: linear-gradient(90deg, var(--pink), var(--crimson)); }
