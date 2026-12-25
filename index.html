@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfolio of Bharath Eswar K — Chair of the IEEE ComSoc student chapter at Panimalar Engineering College, 2× hackathon winner, building across hardware and software.">
-  <meta name="theme-color" content="#14213D">
+  <meta name="theme-color" content="#041029">
   <title>Bharath Eswar K — Hardware &amp; Software Portfolio</title>
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -12,21 +12,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Set initial theme before first paint to prevent flash -->
+  <!-- Set initial theme before first paint to prevent flash (defaults to dark navy) -->
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
         document.documentElement.setAttribute('data-theme', theme);
       } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'light');
+        document.documentElement.setAttribute('data-theme', 'dark');
       }
     })();
   </script>
 
-  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=7">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -74,87 +73,120 @@
   <main id="main-content">
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-name">
+      <div class="hero-orbit-bg" aria-hidden="true">
+        <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" fill="none">
+          <circle cx="590" cy="300" r="245" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="590" cy="300" r="340" stroke="currentColor" stroke-width="1"/>
+        </svg>
+      </div>
+
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-name" class="hero-title">Bharath Eswar K</h1>
+          <h1 id="hero-name" class="hero-title">
+            <span class="hero-title__first">Bharath</span>
+            <span class="hero-title__last">Eswar K</span>
+          </h1>
+          <span class="hero-accent-bar" aria-hidden="true"></span>
+
           <p class="hero-headline">
             Chair of the IEEE ComSoc student chapter at Panimalar Engineering College and 2× hackathon winner. I build across hardware and software.
           </p>
+
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary ripple-target">View projects</a>
-            <a href="#contact" class="btn btn-secondary ripple-target">Contact me</a>
-            <a href="photography.html" class="btn btn-secondary btn-photo-cta ripple-target">
+            <a href="#projects" class="btn btn-primary ripple-target">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+              <span>View Projects</span>
+            </a>
+
+            <a href="#contact" class="btn btn-secondary ripple-target">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="M22 7l-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span>Contact Me</span>
+            </a>
+
+            <a href="photography.html" class="icon-circle-btn ripple-target" aria-label="Open photography gallery" title="Photography">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
                 <circle cx="12" cy="13" r="4"/>
               </svg>
-              <span>Photography</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/bharath-eswar-k-67357a38a"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="icon-circle-btn ripple-target"
+              aria-label="LinkedIn profile"
+              title="LinkedIn"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.21 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
+              </svg>
             </a>
           </div>
         </div>
 
-        <div class="hero-graphic" aria-label="Portrait and featured projects">
+        <div class="hero-graphic" aria-label="Portrait of Bharath Eswar K">
           <div class="portrait-stage">
             <div class="portrait-glow" aria-hidden="true"></div>
-            <div class="portrait-ring" aria-hidden="true"></div>
-            <div class="portrait-frame">
-              <span class="portrait-fallback" aria-hidden="true">BE</span>
-              <img
-                src="assets/images/bharath-portrait.jpg"
-                alt="Portrait of Bharath Eswar K"
-                class="portrait-img"
-                width="320"
-                height="320"
-                decoding="async"
-                onerror="this.classList.add('is-hidden')"
-              >
-            </div>
-          </div>
+            <svg class="portrait-svg" viewBox="0 0 380 360" role="img" aria-label="Portrait of Bharath Eswar K">
+              <defs>
+                <linearGradient id="wingTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#1E6FFF"/>
+                  <stop offset="100%" stop-color="#0D3B9E" stop-opacity="0.35"/>
+                </linearGradient>
+                <linearGradient id="wingBottomGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="#1E6FFF"/>
+                  <stop offset="100%" stop-color="#0A286E" stop-opacity="0.22"/>
+                </linearGradient>
+                <clipPath id="heroPhotoClip">
+                  <path d="M 140 44 L 294 44 Q 312 44 308.5 61.7 L 260.5 301.3 Q 257 319 239 319 L 192 319 Q 176 319 168.3 305 L 153.7 278 Q 146 264 130 264 L 96 264 Q 78 264 81.5 246.3 L 118.5 61.7 Q 122 44 140 44 Z"/>
+                </clipPath>
+              </defs>
 
-          <div class="hero-badges" role="group" aria-label="Jump to featured projects">
-            <a href="#project-mineguard" class="hero-badge hero-badge--orange ripple-target" data-jump-target="project-mineguard">
-              <span class="hero-badge__icon hero-badge__icon--orange" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 15a8 8 0 0 1 16 0"/>
-                  <path d="M12 4v5"/>
-                  <path d="M9 7.5A5.5 5.5 0 0 0 6.5 12"/>
-                  <path d="M15 7.5a5.5 5.5 0 0 1 2.5 4.5"/>
-                  <path d="M2.5 15.5h19a1.5 1.5 0 0 1 0 3h-19a1.5 1.5 0 0 1 0-3z"/>
-                </svg>
-              </span>
-              <span class="hero-badge__label">MineGuard</span>
-            </a>
+              <!-- Aligned diagonal cobalt backing wings -->
+              <path
+                d="M 300 20 L 340 20 Q 348 20 346.4 27.8 L 296.4 278.2 Q 294.8 286 286.8 286 L 248 286 Z"
+                fill="url(#wingTopGrad)"
+              />
+              <path
+                d="M 73 148 L 116 148 L 190 319 L 38.8 319 Q 30.8 319 32.4 311.2 L 63.4 155.8 Q 65 148 73 148 Z"
+                fill="url(#wingBottomGrad)"
+              />
 
-            <a href="#project-mammoguard" class="hero-badge hero-badge--pink ripple-target" data-jump-target="project-mammoguard">
-              <span class="hero-badge__icon hero-badge__icon--pink" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M7.5 21L16 10a4.4 4.4 0 1 0-8 0L16.5 21"/>
-                </svg>
-              </span>
-              <span class="hero-badge__label">MAMMOGUARD</span>
-            </a>
+              <!-- Portrait photo inside exact slanted frame with BE fallback -->
+              <g clip-path="url(#heroPhotoClip)">
+                <rect x="70" y="40" width="250" height="285" class="portrait-svg__bg"/>
+                <text
+                  x="194"
+                  y="192"
+                  text-anchor="middle"
+                  dominant-baseline="middle"
+                  class="portrait-svg__fallback"
+                >BE</text>
+                <image
+                  href="assets/images/bharath-portrait.jpg"
+                  x="58"
+                  y="2"
+                  width="268"
+                  height="357"
+                  preserveAspectRatio="xMidYMid slice"
+                  onerror="this.style.display='none'"
+                />
+              </g>
 
-            <a href="#project-diagnosphere" class="hero-badge hero-badge--teal ripple-target" data-jump-target="project-diagnosphere">
-              <span class="hero-badge__icon hero-badge__icon--teal" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 1 1 13 0c0 5.2-6.5 11-6.5 11z"/>
-                  <circle cx="12" cy="10" r="2.5"/>
-                </svg>
-              </span>
-              <span class="hero-badge__label">Diagnosphere</span>
-            </a>
-
-            <a href="#project-serenity" class="hero-badge hero-badge--violet ripple-target" data-jump-target="project-serenity">
-              <span class="hero-badge__icon hero-badge__icon--violet" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="9" y="3" width="6" height="11" rx="3"/>
-                  <path d="M5 11a7 7 0 0 0 14 0"/>
-                  <path d="M12 18v3"/>
-                  <path d="M8.5 21h7"/>
-                </svg>
-              </span>
-              <span class="hero-badge__label">Project Serenity</span>
-            </a>
+              <!-- Crisp aligned border outline -->
+              <path
+                d="M 140 44 L 294 44 Q 312 44 308.5 61.7 L 260.5 301.3 Q 257 319 239 319 L 192 319 Q 176 319 168.3 305 L 153.7 278 Q 146 264 130 264 L 96 264 Q 78 264 81.5 246.3 L 118.5 61.7 Q 122 44 140 44 Z"
+                fill="none"
+                class="portrait-svg__stroke"
+                stroke-width="2"
+              />
+            </svg>
           </div>
         </div>
       </div>
@@ -957,6 +989,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=4"></script>
+  <script src="js/main.js?v=7"></script>
 </body>
 </html>
