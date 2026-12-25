@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Bharath Eswar K — Chair of the IEEE ComSoc student chapter at Panimalar Engineering College, 2× hackathon winner, building across hardware and software.">
+  <meta name="theme-color" content="#14213D">
+  <title>Bharath Eswar K — Hardware &amp; Software Portfolio</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Set initial theme before first paint to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Top gradient scroll progress bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link ripple-target" aria-label="Bharath Eswar K, back to top">
+        <span class="brand-badge" aria-hidden="true">BE</span>
+        <span class="brand-name">Bharath Eswar K</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#projects" class="nav-link ripple-target" data-nav-target="projects">Projects</a></li>
+          <li><a href="#roles" class="nav-link ripple-target" data-nav-target="roles">Roles</a></li>
+          <li><a href="#contact" class="nav-link ripple-target" data-nav-target="contact">Contact</a></li>
+        </ul>
+
+        <button
+          type="button"
+          class="theme-toggle ripple-target"
+          id="themeToggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <span class="theme-toggle__label" id="themeToggleLabel">Dark</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-name" class="hero-title">Bharath Eswar K</h1>
+          <p class="hero-headline">
+            Chair of the IEEE ComSoc student chapter at Panimalar Engineering College and 2× hackathon winner. I build across hardware and software.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary ripple-target">View projects</a>
+            <a href="#contact" class="btn btn-secondary ripple-target">Contact me</a>
+          </div>
+        </div>
+
+        <div class="hero-graphic" aria-label="Portrait and featured projects">
+          <div class="portrait-stage">
+            <div class="portrait-glow" aria-hidden="true"></div>
+            <div class="portrait-ring" aria-hidden="true"></div>
+            <div class="portrait-frame">
+              <span class="portrait-fallback" aria-hidden="true">BE</span>
+              <img
+                src="assets/images/bharath-portrait.jpg"
+                alt="Portrait of Bharath Eswar K"
+                class="portrait-img"
+                width="320"
+                height="320"
+                decoding="async"
+                onerror="this.classList.add('is-hidden')"
+              >
+            </div>
+          </div>
+
+          <div class="hero-badges" role="group" aria-label="Jump to featured projects">
+            <a href="#project-mineguard" class="hero-badge hero-badge--orange ripple-target" data-jump-target="project-mineguard">
+              <span class="hero-badge__icon hero-badge__icon--orange" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 15a8 8 0 0 1 16 0"/>
+                  <path d="M12 4v5"/>
+                  <path d="M9 7.5A5.5 5.5 0 0 0 6.5 12"/>
+                  <path d="M15 7.5a5.5 5.5 0 0 1 2.5 4.5"/>
+                  <path d="M2.5 15.5h19a1.5 1.5 0 0 1 0 3h-19a1.5 1.5 0 0 1 0-3z"/>
+                </svg>
+              </span>
+              <span class="hero-badge__label">MineGuard</span>
+            </a>
+
+            <a href="#project-mammoguard" class="hero-badge hero-badge--pink ripple-target" data-jump-target="project-mammoguard">
+              <span class="hero-badge__icon hero-badge__icon--pink" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7.5 21L16 10a4.4 4.4 0 1 0-8 0L16.5 21"/>
+                </svg>
+              </span>
+              <span class="hero-badge__label">MAMMOGUARD</span>
+            </a>
+
+            <a href="#project-diagnosphere" class="hero-badge hero-badge--teal ripple-target" data-jump-target="project-diagnosphere">
+              <span class="hero-badge__icon hero-badge__icon--teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 1 1 13 0c0 5.2-6.5 11-6.5 11z"/>
+                  <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+              </span>
+              <span class="hero-badge__label">Diagnosphere</span>
+            </a>
+
+            <a href="#project-serenity" class="hero-badge hero-badge--violet ripple-target" data-jump-target="project-serenity">
+              <span class="hero-badge__icon hero-badge__icon--violet" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="3" width="6" height="11" rx="3"/>
+                  <path d="M5 11a7 7 0 0 0 14 0"/>
+                  <path d="M12 18v3"/>
+                  <path d="M8.5 21h7"/>
+                </svg>
+              </span>
+              <span class="hero-badge__label">Project Serenity</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Moving multicolour signal wave + Stat tiles -->
+    <section class="section section--signal-stats" aria-label="Highlights">
+      <div class="signal-wave-wrap" aria-hidden="true">
+        <div class="signal-wave-track">
+          <svg class="signal-wave-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path class="wave-line wave-line--1" d="M0 60 Q 90 14, 180 60 T 360 60 T 540 60 T 720 60 T 900 60 T 1080 60 T 1260 60 T 1440 60"/>
+            <path class="wave-line wave-line--2" d="M0 60 Q 120 105, 240 60 T 480 60 T 720 60 T 960 60 T 1200 60 T 1440 60"/>
+            <path class="wave-line wave-line--3" d="M0 60 Q 60 22, 120 60 T 240 60 T 360 60 T 480 60 T 600 60 T 720 60 T 840 60 T 960 60 T 1080 60 T 1200 60 T 1320 60 T 1440 60"/>
+            <path class="wave-line wave-line--4" d="M0 60 Q 180 96, 360 60 T 720 60 T 1080 60 T 1440 60"/>
+          </svg>
+          <svg class="signal-wave-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path class="wave-line wave-line--1" d="M0 60 Q 90 14, 180 60 T 360 60 T 540 60 T 720 60 T 900 60 T 1080 60 T 1260 60 T 1440 60"/>
+            <path class="wave-line wave-line--2" d="M0 60 Q 120 105, 240 60 T 480 60 T 720 60 T 960 60 T 1200 60 T 1440 60"/>
+            <path class="wave-line wave-line--3" d="M0 60 Q 60 22, 120 60 T 240 60 T 360 60 T 480 60 T 600 60 T 720 60 T 840 60 T 960 60 T 1080 60 T 1200 60 T 1320 60 T 1440 60"/>
+            <path class="wave-line wave-line--4" d="M0 60 Q 180 96, 360 60 T 720 60 T 1080 60 T 1440 60"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="stats-grid">
+          <article class="stat-tile stat-tile--orange reveal-stat">
+            <span class="stat-value" data-count-to="8" data-suffix="">8</span>
+            <span class="stat-label">projects</span>
+          </article>
+
+          <article class="stat-tile stat-tile--pink reveal-stat">
+            <span class="stat-value" data-count-to="2" data-suffix="">2</span>
+            <span class="stat-label">first prizes</span>
+          </article>
+
+          <article class="stat-tile stat-tile--teal reveal-stat">
+            <span class="stat-value" data-count-to="35" data-suffix="+">35+</span>
+            <span class="stat-label">events</span>
+          </article>
+
+          <article class="stat-tile stat-tile--violet reveal-stat">
+            <span class="stat-value" data-count-to="17" data-suffix="">17</span>
+            <span class="stat-label">IEEE societies</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: About me -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="about-heading" class="section-title">About me</h2>
+          <div class="rainbow-bar reveal-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="about-card reveal-up">
+          <p class="about-text">
+            I'm a second-year Electronics and Communication Engineering student at Panimalar Engineering College, Chennai (2025–2029). I'm interested in AI/ML, embedded systems, software-hardware integration and healthcare technology. Research is one of my strengths, I code in Python, and I speak English, Hindi and Tamil.
+          </p>
+          <ul class="pill-list" aria-label="Focus areas and strengths">
+            <li class="pill pill--indigo">AI/ML</li>
+            <li class="pill pill--orange">Embedded systems</li>
+            <li class="pill pill--violet">Software-hardware integration</li>
+            <li class="pill pill--teal">Healthcare technology</li>
+            <li class="pill pill--pink">Research</li>
+            <li class="pill pill--crimson">Python</li>
+            <li class="pill pill--neutral">English, Hindi &amp; Tamil</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Projects -->
+    <section class="section section--projects" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="projects-heading" class="section-title">Projects</h2>
+          <div class="rainbow-bar reveal-bar" aria-hidden="true"></div>
+          <p class="section-subtitle">Four of the 8 projects I've contributed to since first year</p>
+        </div>
+
+        <div class="projects-list">
+          <!-- MineGuard -->
+          <article class="project-row project-row--orange reveal-project-left" id="project-mineguard">
+            <span class="project-bar project-bar--orange" aria-hidden="true"></span>
+            <div class="project-tile project-tile--orange reveal-tile" aria-hidden="true">
+              <svg class="draw-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path pathLength="100" d="M8 31a16 16 0 0 1 32 0"/>
+                <path pathLength="100" d="M24 9v10"/>
+                <path pathLength="100" d="M18 15.5A11 11 0 0 0 13 24.5"/>
+                <path pathLength="100" d="M30 15.5a11 11 0 0 1 5 9"/>
+                <path pathLength="100" d="M5 31h38a2.5 2.5 0 0 1 0 5H5a2.5 2.5 0 0 1 0-5z"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <h3 class="project-title">MineGuard</h3>
+                <span class="project-tag project-tag--orange">Smart India Hackathon 2026 · Hardware</span>
+              </div>
+              <p class="project-desc">
+                Offline Edge-AI system that predicts underground mine hazards. Smart helmets monitor worker health and send gesture-based SOS alerts; surface nodes track structural change. A multi-hop LoRa mesh links them to a Raspberry Pi, which uses EWMA filtering and Fukuzono's Law to estimate time to failure and warns the helmets and a 3D digital twin dashboard.
+              </p>
+            </div>
+          </article>
+
+          <!-- MAMMOGUARD -->
+          <article class="project-row project-row--pink reveal-project-right" id="project-mammoguard">
+            <span class="project-bar project-bar--pink" aria-hidden="true"></span>
+            <div class="project-tile project-tile--pink reveal-tile" aria-hidden="true">
+              <svg class="draw-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path pathLength="100" d="M15 42L32 20a8.8 8.8 0 1 0-16 0L33 42"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <h3 class="project-title">MAMMOGUARD</h3>
+                <span class="project-tag project-tag--pink">First Prize · Panimalar–Capgemini Ideathon</span>
+              </div>
+              <p class="project-desc">
+                A web page our team built to detect breast cancer at an early stage. Approved for testing at Panimalar Medical College.
+              </p>
+            </div>
+          </article>
+
+          <!-- Diagnosphere -->
+          <article class="project-row project-row--teal reveal-project-left" id="project-diagnosphere">
+            <span class="project-bar project-bar--teal" aria-hidden="true"></span>
+            <div class="project-tile project-tile--teal reveal-tile" aria-hidden="true">
+              <svg class="draw-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path pathLength="100" d="M24 42s-13-11.4-13-22a13 13 0 1 1 26 0c0 10.6-13 22-13 22z"/>
+                <circle pathLength="100" cx="24" cy="20" r="5"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <h3 class="project-title">Diagnosphere</h3>
+                <span class="project-tag project-tag--teal">First Prize · Saveetha Engineering College Hackathon</span>
+              </div>
+              <p class="project-desc">
+                Early disease detection from symptoms, with a map that notifies hospital, patient and ambulance driver at once.
+              </p>
+            </div>
+          </article>
+
+          <!-- Project Serenity -->
+          <article class="project-row project-row--violet reveal-project-right" id="project-serenity">
+            <span class="project-bar project-bar--violet" aria-hidden="true"></span>
+            <div class="project-tile project-tile--violet reveal-tile" aria-hidden="true">
+              <svg class="draw-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect pathLength="100" x="18" y="6" width="12" height="22" rx="6"/>
+                <path pathLength="100" d="M10 22a14 14 0 0 0 28 0"/>
+                <path pathLength="100" d="M24 36v6"/>
+                <path pathLength="100" d="M17 42h14"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <h3 class="project-title">Project Serenity</h3>
+                <span class="project-tag project-tag--violet">14th place · PECTEAM 2K26 International Conference</span>
+              </div>
+              <p class="project-desc">
+                Upgraded Diagnosphere with appointment booking, voice-command ambulance calls, fall detection and per-hospital dashboards showing which doctor is free.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo slideshow (Moments) placed after Projects -->
+    <section class="section" id="moments" aria-labelledby="moments-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="moments-heading" class="section-title">Moments</h2>
+          <div class="rainbow-bar reveal-bar" aria-hidden="true"></div>
+        </div>
+
+        <div
+          class="moments-carousel reveal-up"
+          id="momentsCarousel"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Moments photo slideshow"
+        >
+          <div class="carousel-viewport" id="carouselViewport">
+            <div class="carousel-track" id="carouselTrack">
+              <figure class="carousel-slide" aria-hidden="false">
+                <div class="slide-frame">
+                  <img
+                    src="assets/images/moment-iete.jpg"
+                    alt="Bharath Eswar K receiving a certificate on stage during the 73rd IETE Foundation Day at Sri Sairam Engineering College"
+                    loading="lazy"
+                    decoding="async"
+                    class="slide-img"
+                  >
+                </div>
+                <figcaption class="slide-caption">
+                  <span class="slide-caption__text">73rd IETE Foundation Day — Sri Sairam Engineering College</span>
+                  <span class="slide-counter">1 / 3</span>
+                </figcaption>
+              </figure>
+
+              <figure class="carousel-slide" aria-hidden="true">
+                <div class="slide-frame">
+                  <img
+                    src="assets/images/moment-ieee-awards.jpg"
+                    alt="Bharath Eswar K receiving a Certificate of Appreciation and IEEE plaque at the IEEE Madras Section Annual Awards Ceremony"
+                    loading="lazy"
+                    decoding="async"
+                    class="slide-img"
+                  >
+                </div>
+                <figcaption class="slide-caption">
+                  <span class="slide-caption__text">IEEE Madras Section Annual Awards Ceremony</span>
+                  <span class="slide-counter">2 / 3</span>
+                </figcaption>
+              </figure>
+
+              <figure class="carousel-slide" aria-hidden="true">
+                <div class="slide-frame">
+                  <img
+                    src="assets/images/moment-upskill-2026.jpg"
+                    alt="Bharath Eswar K holding a Volunteer Certificate of Appreciation at UPSKILL 2026 in Turing Hall, Anna University, Chennai"
+                    loading="lazy"
+                    decoding="async"
+                    class="slide-img"
+                  >
+                </div>
+                <figcaption class="slide-caption">
+                  <span class="slide-caption__text">UPSKILL 2026 — IEEE Madras Section &amp; Young Professionals, Anna University, Chennai</span>
+                  <span class="slide-counter">3 / 3</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="carousel-controls">
+            <div class="carousel-buttons">
+              <button type="button" class="btn btn-secondary btn-sm ripple-target" id="prevSlideBtn" aria-label="Previous photo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6"/>
+                </svg>
+                <span>Previous</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm ripple-target" id="nextSlideBtn" aria-label="Next photo">
+                <span>Next</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="carousel-dots" role="tablist" aria-label="Choose a photo">
+              <button type="button" class="carousel-dot is-active ripple-target" role="tab" aria-selected="true" aria-label="Show photo 1 of 3" data-slide-index="0"></button>
+              <button type="button" class="carousel-dot ripple-target" role="tab" aria-selected="false" aria-label="Show photo 2 of 3" data-slide-index="1"></button>
+              <button type="button" class="carousel-dot ripple-target" role="tab" aria-selected="false" aria-label="Show photo 3 of 3" data-slide-index="2"></button>
+            </div>
+          </div>
+          <p class="sr-only" id="carouselLive" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Awards -->
+    <section class="section" id="awards" aria-labelledby="awards-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="awards-heading" class="section-title">Awards</h2>
+          <div class="rainbow-bar reveal-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="awards-grid">
+          <article class="award-card award-card--pink reveal-up">
+            <span class="award-badge award-badge--pink">First Prize</span>
+            <h3 class="award-title">Panimalar–Capgemini Ideathon</h3>
+            <p class="award-detail">MAMMOGUARD</p>
+          </article>
+
+          <article class="award-card award-card--teal reveal-up">
+            <span class="award-badge award-badge--teal">First Prize</span>
+            <h3 class="award-title">Saveetha Engineering College Hackathon</h3>
+            <p class="award-detail">Diagnosphere</p>
+          </article>
+
+          <article class="award-card award-card--orange reveal-up">
+            <span class="award-badge award-badge--orange">Student Volunteer Award</span>
+            <h3 class="award-title">IETE Outstanding Student Volunteer Award</h3>
+          </article>
+
+          <article class="award-card award-card--violet reveal-up">
+            <span class="award-badge award-badge--violet">IEEE Awards Meet 2026</span>
+            <h3 class="award-title">Outstanding Contribution as a Student Volunteer</h3>
+            <p class="award-detail">IEEE Madras Section</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Leadership -->
+    <section class="section" id="roles" aria-labelledby="leadership-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="leadership-heading" class="section-title">Leadership</h2>
+          <div class="rainbow-bar reveal-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="roles-grid">
+          <article class="role-card role-card--indigo reveal-up">
+            <span class="role-pill role-pill--indigo">Chair</span>
+            <p class="role-org">IEEE Communications Society student chapter, PEC</p>
+          </article>
+
+          <article class="role-card role-card--orange reveal-up">
+            <span class="role-pill role-pill--orange">Vice Chair</span>
+            <p class="role-org">Electronics Packaging Society</p>
+          </article>
+
+          <article class="role-card role-card--teal reveal-up">
+            <span class="role-pill role-pill--teal">Secretary</span>
+            <p class="role-org">Society on Social Implications of Technology</p>
+          </article>
+
+          <article class="role-card role-card--pink reveal-up">
+            <span class="role-pill role-pill--pink">Treasurer</span>
+            <p class="role-org">Circuits and Systems, Vehicular Technology Societies</p>
+          </article>
+
+          <article class="role-card role-card--violet reveal-up">
+            <span class="role-pill role-pill--violet">Webmaster</span>
+            <p class="role-org">Systems, Man, and Cybernetics Society</p>
+          </article>
+
+          <article class="role-card role-card--crimson reveal-up">
+            <span class="role-pill role-pill--crimson">ExCom member</span>
+            <p class="role-org">Signal Processing Society</p>
+          </article>
+
+          <article class="role-card role-card--orange reveal-up">
+            <span class="role-pill role-pill--orange">Ambassador</span>
+            <p class="role-org">IEEEXtreme 20.0, IEEE Keyboard Typing Marathon 2026</p>
+          </article>
+
+          <article class="role-card role-card--teal reveal-up">
+            <span class="role-pill role-pill--teal">Team Lead</span>
+            <p class="role-org">Team SolTech</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Collapsible IEEE societies -->
+    <section class="section" id="societies" aria-labelledby="societies-heading">
+      <div class="container">
+        <div class="societies-box reveal-up">
+          <h2 id="societies-heading" class="societies-heading-wrap">
+            <button
+              type="button"
+              class="societies-toggle ripple-target"
+              id="societiesToggle"
+              aria-expanded="false"
+              aria-controls="societiesPanel"
+            >
+              <span class="societies-toggle__text">
+                <span class="societies-title">
+                  Member of 17 IEEE societies and IEEE Women in Engineering
+                </span>
+                <span class="rainbow-bar reveal-bar" aria-hidden="true"></span>
+              </span>
+              <span class="societies-toggle__action" aria-hidden="true">
+                <span class="societies-toggle__hint" id="societiesHint">Show list</span>
+                <svg class="societies-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+              </span>
+            </button>
+          </h2>
+
+          <div class="societies-panel" id="societiesPanel" aria-hidden="true">
+            <div class="societies-panel__inner">
+              <ul class="societies-list">
+                <li class="society-item">Antennas and Propagation</li>
+                <li class="society-item">Broadcast Technology</li>
+                <li class="society-item">Circuits and Systems</li>
+                <li class="society-item">Communications</li>
+                <li class="society-item">Computer</li>
+                <li class="society-item">Education</li>
+                <li class="society-item">Electron Devices</li>
+                <li class="society-item">Electronics Packaging</li>
+                <li class="society-item">Geoscience and Remote Sensing</li>
+                <li class="society-item">Industry Applications</li>
+                <li class="society-item">Information Theory</li>
+                <li class="society-item">Instrumentation and Measurement</li>
+                <li class="society-item">Signal Processing</li>
+                <li class="society-item">Social Implications of Technology</li>
+                <li class="society-item">Systems, Man, and Cybernetics</li>
+                <li class="society-item">Technology and Engineering Management</li>
+                <li class="society-item">Vehicular Technology</li>
+              </ul>
+              <p class="wie-note">Plus: <strong>IEEE Women in Engineering</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: 35+ events organised or volunteered at -->
+    <section class="section" id="events" aria-labelledby="events-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="events-heading" class="section-title">35+ events organised or volunteered at</h2>
+          <div class="rainbow-bar reveal-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="events-grid">
+          <article class="event-group event-group--orange reveal-up">
+            <h3 class="event-group__title">Led</h3>
+            <ul class="event-items">
+              <li>Sustainathon (lead organiser)</li>
+            </ul>
+          </article>
+
+          <article class="event-group event-group--pink reveal-up">
+            <h3 class="event-group__title">Content, design, promotion and event planning</h3>
+            <ul class="event-items">
+              <li>Sustainathon</li>
+              <li>IEEEXtreme</li>
+            </ul>
+          </article>
+
+          <article class="event-group event-group--violet reveal-up">
+            <h3 class="event-group__title">Organised</h3>
+            <ul class="event-items">
+              <li>Faculty Development Program (May and December)</li>
+              <li>Femmianza 26</li>
+              <li>Women's Day events</li>
+            </ul>
+          </article>
+
+          <article class="event-group event-group--teal event-group--wide reveal-up">
+            <h3 class="event-group__title">Volunteered</h3>
+            <ul class="event-items event-items--columns">
+              <li>IEEE Day</li>
+              <li>global IEEE Day webinar series</li>
+              <li>Student Transition &amp; Elevation Program 2026</li>
+              <li>UPSKILL 2026</li>
+              <li>SDGthon 2K26</li>
+              <li>SHE Leads</li>
+              <li>IEEE Madras Section Newsletter Committee</li>
+              <li>Youth Red Cross</li>
+            </ul>
+          </article>
+
+          <article class="event-group event-group--indigo reveal-up">
+            <h3 class="event-group__title">Industry visit</h3>
+            <ul class="event-items">
+              <li>Tristha Global Pvt Ltd</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Contact -->
+    <section class="section section--contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="contact-heading" class="section-title">Contact</h2>
+          <div class="rainbow-bar reveal-bar" aria-hidden="true"></div>
+          <p class="section-subtitle">I'm open to internship opportunities.</p>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card contact-card--pink reveal-up">
+            <span class="contact-label">Email</span>
+            <p class="contact-value">
+              <a href="mailto:bharatheswar24@gmail.com" class="contact-inline-link ripple-target">bharatheswar24@gmail.com</a>
+            </p>
+            <div class="contact-actions">
+              <a href="mailto:bharatheswar24@gmail.com" class="btn btn-primary ripple-target">Email me</a>
+              <button
+                type="button"
+                class="btn btn-secondary copy-btn ripple-target"
+                data-copy="bharatheswar24@gmail.com"
+                data-default-label="Copy email"
+                data-copied-label="Email copied!"
+              >
+                Copy email
+              </button>
+            </div>
+          </article>
+
+          <article class="contact-card contact-card--indigo reveal-up">
+            <span class="contact-label">LinkedIn</span>
+            <p class="contact-value">
+              <a
+                href="https://www.linkedin.com/in/bharath-eswar-k-67357a38a"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-inline-link ripple-target"
+              >www.linkedin.com/in/bharath-eswar-k-67357a38a</a>
+            </p>
+            <div class="contact-actions">
+              <a
+                href="https://www.linkedin.com/in/bharath-eswar-k-67357a38a"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary ripple-target"
+              >Open LinkedIn</a>
+              <button
+                type="button"
+                class="btn btn-secondary copy-btn ripple-target"
+                data-copy="https://www.linkedin.com/in/bharath-eswar-k-67357a38a"
+                data-default-label="Copy LinkedIn"
+                data-copied-label="LinkedIn copied!"
+              >
+                Copy LinkedIn
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <p class="sr-only" id="copyStatus" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Bharath Eswar K, Chennai</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
