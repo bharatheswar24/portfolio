@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Photography by Bharath Eswar K — 34 candid sky, travel, architecture, and nature shots.">
+  <meta name="theme-color" content="#14213D">
+  <title>Photography — Bharath Eswar K</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Set initial theme before first paint to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css?v=5">
+</head>
+<body id="top">
+  <a class="skip-link" href="#gallery-content">Skip to photos</a>
+
+  <!-- Top gradient scroll progress bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link ripple-target" aria-label="Back to Bharath Eswar K portfolio">
+        <span class="brand-badge" aria-hidden="true">BE</span>
+        <span class="brand-name">Bharath Eswar K</span>
+      </a>
+
+      <div class="gallery-header-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm gallery-back-link ripple-target">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>Back to portfolio</span>
+        </a>
+
+        <button
+          type="button"
+          class="theme-toggle ripple-target"
+          id="themeToggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <span class="theme-toggle__label" id="themeToggleLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="gallery-content">
+    <section class="gallery-intro" aria-labelledby="photography-heading">
+      <div class="container">
+        <h1 id="photography-heading" class="gallery-title">Photography</h1>
+        <div class="rainbow-bar reveal-bar is-visible" aria-hidden="true"></div>
+        <p class="gallery-subtitle">
+          34 shots scrolling down slowly. Hover or scroll anytime to pause, and click any preview to open the full photo.
+        </p>
+      </div>
+    </section>
+
+    <section class="section--gallery" aria-label="Photo previews">
+      <div class="container">
+        <div class="photo-grid" id="photoGrid">
+          <button type="button" class="photo-card ripple-target" data-photo-index="0" aria-label="Open photo 1 of 34">
+            <img src="assets/photography/photo-01.jpg" alt="Photograph 1 by Bharath Eswar K" class="photo-card__img" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">01</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="1" aria-label="Open photo 2 of 34">
+            <img src="assets/photography/photo-02.jpg" alt="Photograph 2 by Bharath Eswar K" class="photo-card__img" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">02</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="2" aria-label="Open photo 3 of 34">
+            <img src="assets/photography/photo-03.jpg" alt="Photograph 3 by Bharath Eswar K" class="photo-card__img" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">03</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="3" aria-label="Open photo 4 of 34">
+            <img src="assets/photography/photo-04.jpg" alt="Photograph 4 by Bharath Eswar K" class="photo-card__img" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">04</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="4" aria-label="Open photo 5 of 34">
+            <img src="assets/photography/photo-05.jpg" alt="Photograph 5 by Bharath Eswar K" class="photo-card__img" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">05</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="5" aria-label="Open photo 6 of 34">
+            <img src="assets/photography/photo-06.jpg" alt="Photograph 6 by Bharath Eswar K" class="photo-card__img" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">06</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="6" aria-label="Open photo 7 of 34">
+            <img src="assets/photography/photo-07.jpg" alt="Photograph 7 by Bharath Eswar K" class="photo-card__img" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">07</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="7" aria-label="Open photo 8 of 34">
+            <img src="assets/photography/photo-08.jpg" alt="Photograph 8 by Bharath Eswar K" class="photo-card__img" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">08</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="8" aria-label="Open photo 9 of 34">
+            <img src="assets/photography/photo-09.jpg" alt="Photograph 9 by Bharath Eswar K" class="photo-card__img" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">09</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="9" aria-label="Open photo 10 of 34">
+            <img src="assets/photography/photo-10.jpg" alt="Photograph 10 by Bharath Eswar K" class="photo-card__img" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">10</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="10" aria-label="Open photo 11 of 34">
+            <img src="assets/photography/photo-11.jpg" alt="Photograph 11 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">11</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="11" aria-label="Open photo 12 of 34">
+            <img src="assets/photography/photo-12.jpg" alt="Photograph 12 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">12</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="12" aria-label="Open photo 13 of 34">
+            <img src="assets/photography/photo-13.jpg" alt="Photograph 13 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">13</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="13" aria-label="Open photo 14 of 34">
+            <img src="assets/photography/photo-14.jpg" alt="Photograph 14 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">14</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="14" aria-label="Open photo 15 of 34">
+            <img src="assets/photography/photo-15.jpg" alt="Photograph 15 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">15</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="15" aria-label="Open photo 16 of 34">
+            <img src="assets/photography/photo-16.jpg" alt="Photograph 16 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">16</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="16" aria-label="Open photo 17 of 34">
+            <img src="assets/photography/photo-17.jpg" alt="Photograph 17 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">17</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="17" aria-label="Open photo 18 of 34">
+            <img src="assets/photography/photo-18.jpg" alt="Photograph 18 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">18</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="18" aria-label="Open photo 19 of 34">
+            <img src="assets/photography/photo-19.jpg" alt="Photograph 19 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">19</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="19" aria-label="Open photo 20 of 34">
+            <img src="assets/photography/photo-20.jpg" alt="Photograph 20 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">20</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="20" aria-label="Open photo 21 of 34">
+            <img src="assets/photography/photo-21.jpg" alt="Photograph 21 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">21</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="21" aria-label="Open photo 22 of 34">
+            <img src="assets/photography/photo-22.jpg" alt="Photograph 22 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">22</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="22" aria-label="Open photo 23 of 34">
+            <img src="assets/photography/photo-23.jpg" alt="Photograph 23 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">23</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="23" aria-label="Open photo 24 of 34">
+            <img src="assets/photography/photo-24.jpg" alt="Photograph 24 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">24</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="24" aria-label="Open photo 25 of 34">
+            <img src="assets/photography/photo-25.jpg" alt="Photograph 25 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">25</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="25" aria-label="Open photo 26 of 34">
+            <img src="assets/photography/photo-26.jpg" alt="Photograph 26 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">26</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="26" aria-label="Open photo 27 of 34">
+            <img src="assets/photography/photo-27.jpg" alt="Photograph 27 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">27</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="27" aria-label="Open photo 28 of 34">
+            <img src="assets/photography/photo-28.jpg" alt="Photograph 28 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">28</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="28" aria-label="Open photo 29 of 34">
+            <img src="assets/photography/photo-29.jpg" alt="Photograph 29 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">29</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="29" aria-label="Open photo 30 of 34">
+            <img src="assets/photography/photo-30.jpg" alt="Photograph 30 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">30</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="30" aria-label="Open photo 31 of 34">
+            <img src="assets/photography/photo-31.jpg" alt="Photograph 31 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">31</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="31" aria-label="Open photo 32 of 34">
+            <img src="assets/photography/photo-32.jpg" alt="Photograph 32 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">32</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="32" aria-label="Open photo 33 of 34">
+            <img src="assets/photography/photo-33.jpg" alt="Photograph 33 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">33</span>
+          </button>
+          <button type="button" class="photo-card ripple-target" data-photo-index="33" aria-label="Open photo 34 of 34">
+            <img src="assets/photography/photo-34.jpg" alt="Photograph 34 by Bharath Eswar K" class="photo-card__img" loading="lazy" decoding="async">
+            <span class="photo-card__badge" aria-hidden="true">34</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Bharath Eswar K, Chennai</p>
+    </div>
+  </footer>
+
+  <!-- Full-View Photo Lightbox Modal -->
+  <div
+    class="cert-modal"
+    id="photoLightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+    hidden
+  >
+    <div class="cert-modal__backdrop" data-lightbox-close></div>
+    <div class="cert-modal__dialog" role="document">
+      <div class="cert-modal__header">
+        <h2 class="cert-modal__title" id="lightboxTitle">Photo 1 of 34</h2>
+        <div class="lightbox-controls">
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm ripple-target"
+            id="lightboxPrev"
+            aria-label="Previous photo"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+            <span>Previous</span>
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm ripple-target"
+            id="lightboxNext"
+            aria-label="Next photo"
+          >
+            <span>Next</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm cert-modal__close ripple-target"
+            id="lightboxClose"
+            aria-label="Close photo viewer"
+            data-lightbox-close
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+            <span>Close</span>
+          </button>
+        </div>
+      </div>
+      <div class="cert-modal__body lightbox-body" id="lightboxBody">
+        <p class="cert-modal__loader" id="lightboxLoader">Loading photo…</p>
+        <img id="lightboxImg" class="cert-modal__img" alt="" decoding="async">
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=5"></script>
+  <script src="js/photography.js?v=5"></script>
+</body>
+</html>
