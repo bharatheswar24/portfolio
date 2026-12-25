@@ -1002,6 +1002,65 @@ button {
   line-height: 1.66;
 }
 
+.project-actions,
+.award-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding-top: 0.45rem;
+}
+
+.cert-btn {
+  border-color: var(--border-strong);
+}
+
+.cert-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.35rem;
+  padding: 0.2rem 0.62rem;
+  min-height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  vertical-align: middle;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cert-chip-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--ink-violet);
+}
+
+.cert-chip-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--pink);
+  box-shadow: var(--shadow-sm);
+}
+
+.cert-chip-btn:active {
+  transform: scale(0.95);
+}
+
+.event-item--cert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+}
+
+.event-item--cert .cert-chip-btn {
+  margin-left: 0;
+}
+
 /* Moments Photo Slideshow */
 .moments-carousel {
   border-radius: var(--radius-lg);
@@ -1100,6 +1159,7 @@ button {
 
 .carousel-dots {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
 }
@@ -1157,6 +1217,7 @@ button {
 .award-card--teal::after { background: linear-gradient(90deg, var(--teal), var(--indigo)); }
 .award-card--orange::after { background: linear-gradient(90deg, var(--orange), var(--pink)); }
 .award-card--violet::after { background: linear-gradient(90deg, var(--violet), var(--indigo)); }
+.award-card--indigo::after { background: linear-gradient(90deg, var(--indigo), var(--teal)); }
 
 .award-badge {
   padding: 0.25rem 0.72rem;
@@ -1169,6 +1230,7 @@ button {
 .award-badge--teal { background: var(--tint-teal); color: var(--ink-teal); }
 .award-badge--orange { background: var(--tint-orange); color: var(--ink-orange); }
 .award-badge--violet { background: var(--tint-violet); color: var(--ink-violet); }
+.award-badge--indigo { background: var(--tint-indigo); color: var(--ink-indigo); }
 
 .award-title {
   font-size: 1.12rem;
@@ -1719,7 +1781,8 @@ html.js-anim .is-visible .draw-icon rect {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .event-group--wide {
+  .event-group--wide,
+  .award-card--wide {
     grid-column: span 2;
   }
 
@@ -1753,7 +1816,8 @@ html.js-anim .is-visible .draw-icon rect {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .event-group--wide {
+  .event-group--wide,
+  .award-card--wide {
     grid-column: span 2;
   }
 }
@@ -1800,4 +1864,123 @@ html.js-anim .is-visible .draw-icon rect {
   html.js-anim .draw-icon rect {
     stroke-dashoffset: 0 !important;
   }
+}
+
+/* ==========================================================================
+   Certificate Viewer Modal
+   ========================================================================== */
+body.modal-open {
+  overflow: hidden;
+}
+
+.cert-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.cert-modal[hidden] {
+  display: none;
+}
+
+.cert-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 18, 38, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.cert-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 880px);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: modalEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cert-modal__dialog::before {
+  content: "";
+  display: block;
+  height: 4px;
+  width: 100%;
+  background: var(--rainbow-gradient);
+  flex-shrink: 0;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cert-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.9rem 1.15rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cert-modal__title {
+  font-size: clamp(1rem, 2.6vw, 1.22rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cert-modal__close {
+  flex-shrink: 0;
+}
+
+.cert-modal__body {
+  position: relative;
+  padding: 1rem;
+  background: var(--surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  overflow: auto;
+}
+
+.cert-modal__loader {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.cert-modal__loader[hidden] {
+  display: none;
+}
+
+.cert-modal__img {
+  display: block;
+  max-width: 100%;
+  max-height: 74vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+}
+
+.cert-modal__img[hidden] {
+  display: none;
 }

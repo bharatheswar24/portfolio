@@ -299,7 +299,7 @@
 
   if (carousel && viewport && track && slides.length > 0) {
     var currentIndex = 0;
-    var slideIntervalMs = 4000;
+    var slideIntervalMs = 3000;
     var timerId = null;
 
     function updateSlidesUI(announce) {
@@ -489,4 +489,96 @@
         });
     });
   });
+
+  /* ========================================================================
+     9. Certificate Viewer Modal (certificates stay hidden until clicked)
+     ======================================================================== */
+  var certModal = document.getElementById('certificateModal');
+  var certModalTitle = document.getElementById('certModalTitle');
+  var certModalImg = document.getElementById('certModalImg');
+  var certModalLoader = document.getElementById('certModalLoader');
+  var certModalClose = document.getElementById('certModalClose');
+  var certTriggerButtons = document.querySelectorAll('[data-cert-src]');
+  var lastFocusedTrigger = null;
+
+  function openCertificateModal(src, title, alt, triggerEl) {
+    if (!certModal || !certModalImg || !certModalTitle) return;
+    lastFocusedTrigger = triggerEl || document.activeElement;
+
+    certModalTitle.textContent = title || 'Certificate';
+    certModalImg.hidden = true;
+    certModalImg.removeAttribute('src');
+    certModalImg.alt = alt || title || 'Certificate';
+
+    if (certModalLoader) {
+      certModalLoader.textContent = 'Loading certificate…';
+      certModalLoader.hidden = false;
+    }
+
+    certModal.hidden = false;
+    document.body.classList.add('modal-open');
+
+    certModalImg.onload = function () {
+      if (certModalLoader) certModalLoader.hidden = true;
+      certModalImg.hidden = false;
+    };
+
+    certModalImg.onerror = function () {
+      if (certModalLoader) {
+        certModalLoader.textContent = 'Unable to load certificate image.';
+        certModalLoader.hidden = false;
+      }
+      certModalImg.hidden = true;
+    };
+
+    certModalImg.src = src;
+
+    if (certModalClose) {
+      certModalClose.focus();
+    }
+  }
+
+  function closeCertificateModal() {
+    if (!certModal || certModal.hidden) return;
+    certModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (certModalImg) {
+      certModalImg.onload = null;
+      certModalImg.onerror = null;
+      certModalImg.hidden = true;
+      certModalImg.removeAttribute('src');
+    }
+    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+      lastFocusedTrigger.focus();
+    }
+    lastFocusedTrigger = null;
+  }
+
+  if (certModal && certTriggerButtons.length > 0) {
+    certTriggerButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var src = btn.getAttribute('data-cert-src') || '';
+        var title = btn.getAttribute('data-cert-title') || 'Certificate';
+        var alt = btn.getAttribute('data-cert-alt') || title;
+        if (src) {
+          openCertificateModal(src, title, alt, btn);
+        }
+      });
+    });
+
+    certModal.querySelectorAll('[data-cert-close]').forEach(function (closer) {
+      closer.addEventListener('click', closeCertificateModal);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (certModal.hidden) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeCertificateModal();
+      } else if (event.key === 'Tab' && certModalClose) {
+        event.preventDefault();
+        certModalClose.focus();
+      }
+    });
+  }
 })();
