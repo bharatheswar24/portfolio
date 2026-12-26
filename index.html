@@ -25,7 +25,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="css/styles.css?v=9">
+  <link rel="stylesheet" href="css/styles.css?v=10">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -107,18 +107,11 @@
               <span>Contact Me</span>
             </a>
 
-            <a href="photography.html" class="icon-circle-btn hero-enter hero-enter--btn3 ripple-target" aria-label="Open photography gallery" title="Photography">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-                <circle cx="12" cy="13" r="4"/>
-              </svg>
-            </a>
-
             <a
               href="https://www.linkedin.com/in/bharath-eswar-k-67357a38a"
               target="_blank"
               rel="noopener noreferrer"
-              class="icon-circle-btn hero-enter hero-enter--btn4 ripple-target"
+              class="icon-circle-btn hero-enter hero-enter--btn3 ripple-target"
               aria-label="LinkedIn profile"
               title="LinkedIn"
             >
@@ -519,18 +512,72 @@
           </div>
           <p class="sr-only" id="carouselLive" aria-live="polite"></p>
         </div>
+      </div>
+    </section>
 
-        <div class="moments-cta reveal-up">
-          <p class="moments-cta__text">
-            Photography is one of my hobbies — view all 34 photos in my full gallery.
-          </p>
-          <a href="photography.html" class="btn btn-primary btn-sm ripple-target">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-              <circle cx="12" cy="13" r="4"/>
-            </svg>
-            <span>Explore photography</span>
-          </a>
+    <!-- Passionate Section: Photos & Design Works -->
+    <section class="section" id="passions" aria-labelledby="passions-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="passions-heading" class="section-title reveal-title">Passionate</h2>
+          <div class="rainbow-bar reveal-bar" aria-hidden="true"></div>
+          <p class="section-subtitle">Creative work beyond engineering — explore my photos or check my upcoming design works.</p>
+        </div>
+
+        <div class="passions-grid">
+          <article class="passion-card reveal-up">
+            <div class="passion-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </div>
+            <div class="passion-body">
+              <h3 class="passion-title">Photos</h3>
+              <p class="passion-desc">
+                34 photographs in a slow-scrolling preview grid — click any shot to open it full size.
+              </p>
+              <div class="passion-actions">
+                <a href="photography.html" class="btn btn-primary ripple-target">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                    <circle cx="12" cy="13" r="4"/>
+                  </svg>
+                  <span>View photos</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="passion-card reveal-up">
+            <div class="passion-tile passion-tile--alt" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                <path d="M2 2l7.586 7.586"/>
+                <circle cx="11" cy="11" r="2"/>
+              </svg>
+            </div>
+            <div class="passion-body">
+              <h3 class="passion-title">Design works</h3>
+              <p class="passion-desc">
+                Visual layouts, graphics, and creative design projects.
+              </p>
+              <div class="passion-actions">
+                <button
+                  type="button"
+                  class="btn btn-secondary ripple-target"
+                  id="designWorksBtn"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                  </svg>
+                  <span>View design works</span>
+                </button>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -956,6 +1003,47 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=9"></script>
+  <!-- Design Works Coming Soon Notice Modal -->
+  <div
+    class="cert-modal"
+    id="designNoticeModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="designNoticeTitle"
+    hidden
+  >
+    <div class="cert-modal__backdrop" data-notice-close></div>
+    <div class="cert-modal__dialog notice-modal__dialog" role="document">
+      <div class="cert-modal__header">
+        <h2 class="cert-modal__title" id="designNoticeTitle">Design works</h2>
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm cert-modal__close ripple-target"
+          id="designNoticeClose"
+          aria-label="Close notice"
+          data-notice-close
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+          <span>Close</span>
+        </button>
+      </div>
+      <div class="notice-modal__body">
+        <div class="passion-tile passion-tile--alt" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+            <path d="M2 2l7.586 7.586"/>
+            <circle cx="11" cy="11" r="2"/>
+          </svg>
+        </div>
+        <p class="notice-modal__message">The design work will be updated soon.</p>
+        <button type="button" class="btn btn-primary btn-sm ripple-target" data-notice-close>Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=10"></script>
 </body>
 </html>

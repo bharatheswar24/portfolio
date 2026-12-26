@@ -256,6 +256,7 @@
   /* Assign stagger indices for cascading grid cards and pills */
   [
     '.pill-list .pill',
+    '.passions-grid .passion-card',
     '.awards-grid .award-card',
     '.roles-grid .role-card',
     '.events-grid .event-group',
@@ -653,6 +654,61 @@
       } else if (event.key === 'Tab' && certModalClose) {
         event.preventDefault();
         certModalClose.focus();
+      }
+    });
+  }
+
+  /* ========================================================================
+     10. Design Works Notice Modal
+     ======================================================================== */
+  var designBtn = document.getElementById('designWorksBtn');
+  var designModal = document.getElementById('designNoticeModal');
+  var designCloseBtn = document.getElementById('designNoticeClose');
+  var lastFocusedDesignTrigger = null;
+
+  function openDesignNotice() {
+    if (!designModal) return;
+    lastFocusedDesignTrigger = designBtn || document.activeElement;
+    designModal.hidden = false;
+    document.body.classList.add('modal-open');
+    if (designCloseBtn) {
+      designCloseBtn.focus();
+    }
+  }
+
+  function closeDesignNotice() {
+    if (!designModal || designModal.hidden) return;
+    designModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastFocusedDesignTrigger && typeof lastFocusedDesignTrigger.focus === 'function') {
+      lastFocusedDesignTrigger.focus();
+    }
+    lastFocusedDesignTrigger = null;
+  }
+
+  if (designBtn && designModal) {
+    designBtn.addEventListener('click', openDesignNotice);
+
+    designModal.querySelectorAll('[data-notice-close]').forEach(function (closer) {
+      closer.addEventListener('click', closeDesignNotice);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (designModal.hidden) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeDesignNotice();
+      } else if (event.key === 'Tab') {
+        var focusables = Array.prototype.slice.call(
+          designModal.querySelectorAll('button, [href]')
+        );
+        if (!focusables.length) return;
+        var currentIdx = focusables.indexOf(document.activeElement);
+        event.preventDefault();
+        var nextIdx = event.shiftKey
+          ? (currentIdx <= 0 ? focusables.length - 1 : currentIdx - 1)
+          : (currentIdx + 1) % focusables.length;
+        focusables[nextIdx].focus();
       }
     });
   }

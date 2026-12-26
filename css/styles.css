@@ -2007,27 +2007,103 @@ body.modal-open {
 }
 
 /* ==========================================================================
-   Photography Callout & Gallery Page (4–5 per row + slow scroll + lightbox)
+   Passionate Section (Photos & Design Works) & Notice Modal
    ========================================================================== */
-.moments-cta {
-  margin-top: 1.25rem;
-  padding: 1.15rem 1.35rem;
-  border-radius: var(--radius-md);
+.passions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.passion-card {
+  height: 100%;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.9rem 1.25rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
 }
 
-.moments-cta__text {
+.passion-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.passion-tile {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #1E7E4D 0%, #2E9E63 100%);
+  box-shadow: 0 8px 20px rgba(30, 126, 77, 0.22);
+  flex-shrink: 0;
+}
+
+.passion-tile--alt {
+  background: linear-gradient(135deg, #258F5B 0%, #44B678 100%);
+}
+
+.passion-tile svg {
+  width: 26px;
+  height: 26px;
+}
+
+.passion-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: 100%;
+  flex: 1;
+}
+
+.passion-title {
+  font-size: 1.28rem;
+}
+
+.passion-desc {
   color: var(--text-muted);
-  font-weight: 500;
+  line-height: 1.62;
 }
 
+.passion-actions {
+  margin-top: auto;
+  padding-top: 0.45rem;
+}
+
+.notice-modal__dialog {
+  width: min(100%, 460px);
+}
+
+.notice-modal__body {
+  padding: 2rem 1.5rem;
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.1rem;
+}
+
+.notice-modal__message {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   Gallery Page (4–5 per row + slow scroll + lightbox)
+   ========================================================================== */
 .gallery-header-actions {
   display: flex;
   align-items: center;
@@ -2223,6 +2299,7 @@ body.modal-open {
     height: 42px;
   }
 
+  .passions-grid,
   .awards-grid,
   .roles-grid,
   .events-grid,
