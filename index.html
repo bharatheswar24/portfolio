@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfolio of Bharath Eswar K — Chair of the IEEE ComSoc student chapter at Panimalar Engineering College, 2× hackathon winner, building across hardware and software.">
-  <meta name="theme-color" content="#041029">
+  <meta name="theme-color" content="#EDF5EE">
   <title>Bharath Eswar K — Hardware &amp; Software Portfolio</title>
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -12,20 +12,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Set initial theme before first paint to prevent flash (defaults to dark navy) -->
+  <!-- Set initial theme before first paint (defaults to light mint-green & white) -->
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('theme');
-        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
         document.documentElement.setAttribute('data-theme', theme);
       } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('data-theme', 'light');
       }
     })();
   </script>
 
-  <link rel="stylesheet" href="css/styles.css?v=7">
+  <link rel="stylesheet" href="css/styles.css?v=9">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -73,34 +73,33 @@
   <main id="main-content">
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-name">
-      <div class="hero-orbit-bg" aria-hidden="true">
-        <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" fill="none">
-          <circle cx="590" cy="300" r="245" stroke="currentColor" stroke-width="1.2"/>
-          <circle cx="590" cy="300" r="340" stroke="currentColor" stroke-width="1"/>
-        </svg>
+      <div class="hero-ambient" aria-hidden="true">
+        <span class="hero-orb hero-orb--one"></span>
+        <span class="hero-orb hero-orb--two"></span>
       </div>
 
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-name" class="hero-title">
-            <span class="hero-title__first">Bharath</span>
-            <span class="hero-title__last">Eswar K</span>
-          </h1>
-          <span class="hero-accent-bar" aria-hidden="true"></span>
+          <p class="hero-intro hero-enter hero-enter--1">Hi everyone, my name is</p>
 
-          <p class="hero-headline">
+          <h1 id="hero-name" class="hero-title">
+            <span class="hero-line-mask"><span class="hero-title__line hero-enter hero-enter--line1">Bharath</span></span>
+            <span class="hero-line-mask"><span class="hero-title__line hero-enter hero-enter--line2">Eswar K</span></span>
+          </h1>
+
+          <p class="hero-headline hero-enter hero-enter--3">
             Chair of the IEEE ComSoc student chapter at Panimalar Engineering College and 2× hackathon winner. I build across hardware and software.
           </p>
 
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary ripple-target">
+            <a href="#projects" class="btn btn-primary hero-enter hero-enter--btn1 ripple-target">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 18l6-6-6-6"/>
               </svg>
               <span>View Projects</span>
             </a>
 
-            <a href="#contact" class="btn btn-secondary ripple-target">
+            <a href="#contact" class="btn btn-secondary hero-enter hero-enter--btn2 ripple-target">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="4" width="20" height="16" rx="2"/>
                 <path d="M22 7l-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
@@ -108,7 +107,7 @@
               <span>Contact Me</span>
             </a>
 
-            <a href="photography.html" class="icon-circle-btn ripple-target" aria-label="Open photography gallery" title="Photography">
+            <a href="photography.html" class="icon-circle-btn hero-enter hero-enter--btn3 ripple-target" aria-label="Open photography gallery" title="Photography">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
                 <circle cx="12" cy="13" r="4"/>
@@ -119,7 +118,7 @@
               href="https://www.linkedin.com/in/bharath-eswar-k-67357a38a"
               target="_blank"
               rel="noopener noreferrer"
-              class="icon-circle-btn ripple-target"
+              class="icon-circle-btn hero-enter hero-enter--btn4 ripple-target"
               aria-label="LinkedIn profile"
               title="LinkedIn"
             >
@@ -131,69 +130,37 @@
         </div>
 
         <div class="hero-graphic" aria-label="Portrait of Bharath Eswar K">
-          <div class="portrait-stage">
-            <div class="portrait-glow" aria-hidden="true"></div>
-            <svg class="portrait-svg" viewBox="0 0 380 360" role="img" aria-label="Portrait of Bharath Eswar K">
-              <defs>
-                <linearGradient id="wingTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#1E6FFF"/>
-                  <stop offset="100%" stop-color="#0D3B9E" stop-opacity="0.35"/>
-                </linearGradient>
-                <linearGradient id="wingBottomGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-                  <stop offset="0%" stop-color="#1E6FFF"/>
-                  <stop offset="100%" stop-color="#0A286E" stop-opacity="0.22"/>
-                </linearGradient>
-                <clipPath id="heroPhotoClip">
-                  <path d="M 140 44 L 294 44 Q 312 44 308.5 61.7 L 260.5 301.3 Q 257 319 239 319 L 192 319 Q 176 319 168.3 305 L 153.7 278 Q 146 264 130 264 L 96 264 Q 78 264 81.5 246.3 L 118.5 61.7 Q 122 44 140 44 Z"/>
-                </clipPath>
-              </defs>
-
-              <!-- Aligned diagonal cobalt backing wings -->
-              <path
-                d="M 300 20 L 340 20 Q 348 20 346.4 27.8 L 296.4 278.2 Q 294.8 286 286.8 286 L 248 286 Z"
-                fill="url(#wingTopGrad)"
-              />
-              <path
-                d="M 73 148 L 116 148 L 190 319 L 38.8 319 Q 30.8 319 32.4 311.2 L 63.4 155.8 Q 65 148 73 148 Z"
-                fill="url(#wingBottomGrad)"
-              />
-
-              <!-- Portrait photo inside exact slanted frame with BE fallback -->
-              <g clip-path="url(#heroPhotoClip)">
-                <rect x="70" y="40" width="250" height="285" class="portrait-svg__bg"/>
-                <text
-                  x="194"
-                  y="192"
-                  text-anchor="middle"
-                  dominant-baseline="middle"
-                  class="portrait-svg__fallback"
-                >BE</text>
-                <image
-                  href="assets/images/bharath-portrait.jpg"
-                  x="58"
-                  y="2"
-                  width="268"
-                  height="357"
-                  preserveAspectRatio="xMidYMid slice"
-                  onerror="this.style.display='none'"
-                />
-              </g>
-
-              <!-- Crisp aligned border outline -->
-              <path
-                d="M 140 44 L 294 44 Q 312 44 308.5 61.7 L 260.5 301.3 Q 257 319 239 319 L 192 319 Q 176 319 168.3 305 L 153.7 278 Q 146 264 130 264 L 96 264 Q 78 264 81.5 246.3 L 118.5 61.7 Q 122 44 140 44 Z"
-                fill="none"
-                class="portrait-svg__stroke"
-                stroke-width="2"
-              />
-            </svg>
+          <div class="hero-enter hero-enter--photo">
+            <div class="portrait-card" id="heroPortraitCard">
+              <div class="portrait-frame">
+                <span class="portrait-fallback" aria-hidden="true">BE</span>
+                <img
+                  src="assets/images/bharath-portrait.jpg"
+                  alt="Portrait of Bharath Eswar K"
+                  class="portrait-img"
+                  width="360"
+                  height="450"
+                  decoding="async"
+                  onerror="this.classList.add('is-hidden')"
+                >
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+
+      <div class="hero-cue-wrap" id="heroScrollCue">
+        <a href="#highlights" class="hero-scroll-cue hero-enter hero-enter--cue ripple-target" aria-label="Scroll down to highlights">
+          <span>Scroll to explore</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M19 12l-7 7-7-7"/>
+          </svg>
+        </a>
       </div>
     </section>
 
     <!-- Section 1: Moving multicolour signal wave + Stat tiles -->
-    <section class="section section--signal-stats" aria-label="Highlights">
+    <section class="section section--signal-stats" id="highlights" aria-label="Highlights">
       <div class="signal-wave-wrap" aria-hidden="true">
         <div class="signal-wave-track">
           <svg class="signal-wave-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
@@ -240,7 +207,7 @@
     <section class="section" id="about" aria-labelledby="about-heading">
       <div class="container">
         <div class="section-header">
-          <h2 id="about-heading" class="section-title">About me</h2>
+          <h2 id="about-heading" class="section-title reveal-title">About me</h2>
           <div class="rainbow-bar reveal-bar" aria-hidden="true"></div>
         </div>
 
@@ -266,7 +233,7 @@
     <section class="section section--projects" id="projects" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-header">
-          <h2 id="projects-heading" class="section-title">Projects</h2>
+          <h2 id="projects-heading" class="section-title reveal-title">Projects</h2>
           <div class="rainbow-bar reveal-bar" aria-hidden="true"></div>
           <p class="section-subtitle">Four of the 8 projects I've contributed to since first year</p>
         </div>
@@ -414,7 +381,7 @@
     <section class="section" id="moments" aria-labelledby="moments-heading">
       <div class="container">
         <div class="section-header">
-          <h2 id="moments-heading" class="section-title">Moments</h2>
+          <h2 id="moments-heading" class="section-title reveal-title">Moments</h2>
           <div class="rainbow-bar reveal-bar" aria-hidden="true"></div>
         </div>
 
@@ -572,7 +539,7 @@
     <section class="section" id="awards" aria-labelledby="awards-heading">
       <div class="container">
         <div class="section-header">
-          <h2 id="awards-heading" class="section-title">Awards</h2>
+          <h2 id="awards-heading" class="section-title reveal-title">Awards</h2>
           <div class="rainbow-bar reveal-bar" aria-hidden="true"></div>
         </div>
 
@@ -681,7 +648,7 @@
     <section class="section" id="roles" aria-labelledby="leadership-heading">
       <div class="container">
         <div class="section-header">
-          <h2 id="leadership-heading" class="section-title">Leadership</h2>
+          <h2 id="leadership-heading" class="section-title reveal-title">Leadership</h2>
           <div class="rainbow-bar reveal-bar" aria-hidden="true"></div>
         </div>
 
@@ -788,7 +755,7 @@
     <section class="section" id="events" aria-labelledby="events-heading">
       <div class="container">
         <div class="section-header">
-          <h2 id="events-heading" class="section-title">35+ events organised or volunteered at</h2>
+          <h2 id="events-heading" class="section-title reveal-title">35+ events organised or volunteered at</h2>
           <div class="rainbow-bar reveal-bar" aria-hidden="true"></div>
         </div>
 
@@ -890,7 +857,7 @@
     <section class="section section--contact" id="contact" aria-labelledby="contact-heading">
       <div class="container">
         <div class="section-header">
-          <h2 id="contact-heading" class="section-title">Contact</h2>
+          <h2 id="contact-heading" class="section-title reveal-title">Contact</h2>
           <div class="rainbow-bar reveal-bar" aria-hidden="true"></div>
           <p class="section-subtitle">I'm open to internship opportunities.</p>
         </div>
@@ -989,6 +956,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=7"></script>
+  <script src="js/main.js?v=9"></script>
 </body>
 </html>

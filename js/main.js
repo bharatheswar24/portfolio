@@ -29,7 +29,7 @@
     document.documentElement.setAttribute('data-theme', theme);
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#041029' : '#F4F7FC');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#0E1A14' : '#EDF5EE');
     }
     if (!themeToggle) return;
     var isDark = theme === 'dark';
@@ -40,7 +40,7 @@
     }
   }
 
-  syncThemeUI(document.documentElement.getAttribute('data-theme') || 'dark');
+  syncThemeUI(document.documentElement.getAttribute('data-theme') || 'light');
 
   if (themeToggle) {
     themeToggle.addEventListener('click', function () {
@@ -66,6 +66,9 @@
     })
     .filter(Boolean);
 
+  var heroSection = document.querySelector('.hero');
+  var heroScrollCue = document.getElementById('heroScrollCue');
+  var heroPortraitCard = document.getElementById('heroPortraitCard');
   var scrollTicking = false;
 
   function updateScrollState() {
@@ -76,6 +79,19 @@
 
     if (progressBar) {
       progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    }
+
+    if (heroSection && !prefersReducedMotion()) {
+      var heroDepth = Math.min(Math.max(scrollTop / 560, 0), 1);
+      heroSection.style.setProperty('--hero-scroll', heroDepth.toFixed(4));
+    }
+
+    if (heroScrollCue) {
+      heroScrollCue.classList.toggle('is-faded', scrollTop > 80);
+    }
+
+    if (typeof window.__checkPendingReveals === 'function') {
+      window.__checkPendingReveals();
     }
 
     if (trackedSections.length) {
@@ -105,6 +121,28 @@
     { passive: true }
   );
   updateScrollState();
+
+  /* Subtle 3D tilt on Hero Portrait Card (desktop fine pointer) */
+  if (
+    heroPortraitCard &&
+    window.matchMedia &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  ) {
+    heroPortraitCard.addEventListener('pointermove', function (event) {
+      if (prefersReducedMotion()) return;
+      var rect = heroPortraitCard.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var nx = (event.clientX - rect.left) / rect.width - 0.5;
+      var ny = (event.clientY - rect.top) / rect.height - 0.5;
+      heroPortraitCard.style.setProperty('--tilt-y', (nx * 8).toFixed(2) + 'deg');
+      heroPortraitCard.style.setProperty('--tilt-x', (-ny * 8).toFixed(2) + 'deg');
+    });
+
+    heroPortraitCard.addEventListener('pointerleave', function () {
+      heroPortraitCard.style.setProperty('--tilt-x', '0deg');
+      heroPortraitCard.style.setProperty('--tilt-y', '0deg');
+    });
+  }
 
   /* ========================================================================
      3. Multicolour Tap Ripple on Every Button and Link
@@ -215,7 +253,23 @@
     window.requestAnimationFrame(step);
   }
 
+  /* Assign stagger indices for cascading grid cards and pills */
+  [
+    '.pill-list .pill',
+    '.awards-grid .award-card',
+    '.roles-grid .role-card',
+    '.events-grid .event-group',
+    '.contact-grid .contact-card',
+    '.societies-list .society-item'
+  ].forEach(function (selector) {
+    var nodes = document.querySelectorAll(selector);
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].style.setProperty('--stagger', String(i));
+    }
+  });
+
   var revealSelector = [
+    '.reveal-title',
     '.reveal-up',
     '.reveal-stat',
     '.reveal-bar',
@@ -226,6 +280,7 @@
   var revealItems = Array.prototype.slice.call(document.querySelectorAll(revealSelector));
 
   function revealElement(el) {
+    if (el.classList.contains('is-visible')) return;
     el.classList.add('is-visible');
     if (el.classList.contains('reveal-stat')) {
       var counter = el.querySelector('[data-count-to]');
@@ -236,6 +291,19 @@
   function revealAllImmediately() {
     revealItems.forEach(revealElement);
   }
+
+  function checkPendingReveals() {
+    var triggerY = window.innerHeight * 0.97;
+    for (var i = 0; i < revealItems.length; i++) {
+      var item = revealItems[i];
+      if (item.classList.contains('is-visible')) continue;
+      if (item.getBoundingClientRect().top < triggerY) {
+        revealElement(item);
+      }
+    }
+  }
+
+  window.__checkPendingReveals = checkPendingReveals;
 
   if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
     revealAllImmediately();
@@ -250,8 +318,8 @@
         });
       },
       {
-        threshold: 0.05,
-        rootMargin: '0px 0px -20px 0px'
+        threshold: 0.04,
+        rootMargin: '0px 0px -10px 0px'
       }
     );
 

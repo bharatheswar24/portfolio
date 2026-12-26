@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Photography by Bharath Eswar K — 34 candid sky, travel, architecture, and nature shots.">
-  <meta name="theme-color" content="#14213D">
+  <meta name="theme-color" content="#EDF5EE">
   <title>Photography — Bharath Eswar K</title>
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -12,20 +12,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Set initial theme before first paint to prevent flash (defaults to dark navy) -->
+  <!-- Set initial theme before first paint (defaults to light mint-green & white) -->
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('theme');
-        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
         document.documentElement.setAttribute('data-theme', theme);
       } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('data-theme', 'light');
       }
     })();
   </script>
 
-  <link rel="stylesheet" href="css/styles.css?v=7">
+  <link rel="stylesheet" href="css/styles.css?v=9">
 </head>
 <body id="top">
   <a class="skip-link" href="#gallery-content">Skip to photos</a>
@@ -289,7 +289,7 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=7"></script>
-  <script src="js/photography.js?v=7"></script>
+  <script src="js/main.js?v=9"></script>
+  <script src="js/photography.js?v=9"></script>
 </body>
 </html>
